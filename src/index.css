@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,33 +6,33 @@
 
 @layer base {
   :root {
-    --background: 150 20% 97%;
-    --foreground: 160 30% 10%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 20%;
 
     --card: 0 0% 100%;
-    --card-foreground: 160 30% 10%;
+    --card-foreground: 0 0% 20%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 160 30% 10%;
+    --popover-foreground: 0 0% 20%;
 
-    --primary: 160 60% 30%;
+    --primary: 145 70% 42%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 40 90% 55%;
-    --secondary-foreground: 40 90% 15%;
+    --secondary: 48 100% 50%;
+    --secondary-foreground: 0 0% 20%;
 
-    --muted: 150 15% 92%;
-    --muted-foreground: 160 10% 45%;
+    --muted: 145 20% 96%;
+    --muted-foreground: 0 0% 45%;
 
-    --accent: 160 40% 92%;
-    --accent-foreground: 160 60% 20%;
+    --accent: 145 30% 95%;
+    --accent-foreground: 145 70% 35%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 150 15% 88%;
-    --input: 150 15% 88%;
-    --ring: 160 60% 30%;
+    --border: 145 15% 90%;
+    --input: 145 15% 90%;
+    --ring: 145 70% 42%;
 
     --radius: 0.75rem;
 
@@ -45,30 +45,30 @@
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
 
-    --font-heading: 'Space Grotesk', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
+    --font-heading: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Roboto', sans-serif;
   }
 
   .dark {
-    --background: 160 25% 6%;
-    --foreground: 150 15% 92%;
-    --card: 160 20% 10%;
-    --card-foreground: 150 15% 92%;
-    --popover: 160 20% 10%;
-    --popover-foreground: 150 15% 92%;
-    --primary: 160 55% 45%;
+    --background: 145 15% 8%;
+    --foreground: 0 0% 95%;
+    --card: 145 15% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 145 15% 12%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 145 65% 45%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 40 85% 50%;
-    --secondary-foreground: 40 90% 95%;
-    --muted: 160 15% 15%;
-    --muted-foreground: 150 10% 60%;
-    --accent: 160 30% 15%;
-    --accent-foreground: 160 40% 85%;
+    --secondary: 48 100% 55%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 145 10% 18%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 145 20% 15%;
+    --accent-foreground: 145 65% 50%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 160 15% 18%;
-    --input: 160 15% 18%;
-    --ring: 160 55% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 145 10% 20%;
+    --input: 145 10% 20%;
+    --ring: 145 65% 45%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -96,26 +96,131 @@
 }
 
 @layer utilities {
-  .gradient-hero {
-    background: linear-gradient(
-      135deg,
-      hsl(160 60% 30% / 0.9) 0%,
-      hsl(160 50% 20% / 0.85) 100%
-    );
+  .gradient-green {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
   }
 
-  .gradient-section {
-    background: linear-gradient(
-      180deg,
-      hsl(150 20% 97%) 0%,
-      hsl(160 40% 92%) 100%
-    );
+  .gradient-green-light {
+    background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+  }
+
+  .dark .gradient-green-light {
+    background: linear-gradient(180deg, #14532d 0%, #166534 100%);
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, hsl(160 60% 30%), hsl(40 90% 55%));
+    background: linear-gradient(135deg, #16a34a, #fbbf24);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+}
+
+/* Animations */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 1s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 1s ease-out forwards;
+  opacity: 0;
+}
+
+/* Stagger animation delays */
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+.delay-600 {
+  animation-delay: 0.6s;
+}
+
+.delay-700 {
+  animation-delay: 0.7s;
+}
+
+/* Initial state for animated elements */
+.animate-on-scroll {
+  opacity: 0;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Smooth Section Transitions */
+section {
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Additional animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+  opacity: 0;
 }

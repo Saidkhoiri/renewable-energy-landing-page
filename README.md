@@ -1,73 +1,78 @@
-# Welcome to your Lovable project
+# Ufuk Hijau Energi - Website Landing Page
 
-## Project info
+Website landing page untuk Ufuk Hijau Energi, penyedia jasa instalasi panel surya (PLTS) terpercaya di Solo dan sekitarnya.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Tentang Proyek
 
-## How can I edit this code?
+Website ini menampilkan informasi lengkap tentang layanan instalasi panel surya, portfolio proyek, testimoni pelanggan, dan informasi kontak Ufuk Hijau Energi.
 
-There are several ways of editing your application.
+## Fitur Utama
 
-**Use Lovable**
+- Landing page modern dan responsif
+- Informasi layanan instalasi PLTS (Rumah, Komersial, Konsultasi)
+- Portfolio proyek terkini
+- Testimoni pelanggan
+- Form kontak terintegrasi
+- Google Maps lokasi kantor
+- Animasi smooth scroll antar section
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Teknologi yang Digunakan
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Vite** - Build tool yang cepat
+- **React** - Library JavaScript untuk UI
+- **TypeScript** - Type-safe JavaScript
+- **Tailwind CSS** - Utility-first CSS framework
+- **shadcn/ui** - Komponen UI yang dapat disesuaikan
+- **Lucide React** - Icon library
 
-**Use your preferred IDE**
+## Cara Menjalankan Proyek
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Pastikan Node.js & npm sudah terinstall di komputer Anda.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
+# Clone repository
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
+# Masuk ke direktori proyek
 cd <YOUR_PROJECT_NAME>
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Install dependencies
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Jalankan development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Server akan berjalan di `http://localhost:5173`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Build untuk Production
 
-**Use GitHub Codespaces**
+```sh
+# Build project
+npm run build
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# Preview build
+npm run preview
+```
 
-## What technologies are used for this project?
+## Struktur Folder
 
-This project is built with:
+```
+src/
+├── components/     # Komponen React (Navbar, Footer, dll)
+├── pages/         # Halaman utama
+├── assets/        # Gambar dan media
+├── lib/           # Utility functions
+└── hooks/         # Custom React hooks
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Kontak
 
-## How can I deploy this project?
+**Ufuk Hijau Energi**
+- Alamat: Jl. Puntodewo No.53, Cemani, Kec. Grogol, Kabupaten Sukoharjo, Jawa Tengah 57552
+- Telepon: +62 878-3712-8688
+- Email: difa@ufukhijau.com
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+---
 
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+© 2026 Ufuk Hijau Energi. All rights reserved.

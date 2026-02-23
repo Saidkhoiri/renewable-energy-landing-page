@@ -1,5 +1,7 @@
 import { Target, Eye, Heart, Shield } from "lucide-react";
+import { motion } from "framer-motion";
 import Layout from "@/components/Layout";
+import { PageTransition, containerVariants, itemVariants, slideInVariants } from "@/components/PageTransition";
 import aboutImage from "@/assets/about-energy.jpg";
 
 const values = [
@@ -11,11 +13,17 @@ const values = [
 
 const About = () => (
   <Layout>
+    <PageTransition>
     {/* Hero */}
     <section className="py-20 gradient-section">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={slideInVariants.left}
+            transition={{ duration: 0.6 }}
+          >
             <span className="inline-block px-4 py-1.5 rounded-full bg-accent text-accent-foreground text-sm font-semibold mb-6">
               Tentang Kami
             </span>
@@ -31,14 +39,20 @@ const About = () => (
               Dengan tim ahli berpengalaman dan teknologi terkini, kami berkomitmen untuk menyediakan 
               solusi energi yang terjangkau, efisien, dan ramah lingkungan.
             </p>
-          </div>
-          <div className="rounded-xl overflow-hidden shadow-lg">
+          </motion.div>
+          <motion.div
+            className="rounded-xl overflow-hidden shadow-lg"
+            initial="hidden"
+            animate="visible"
+            variants={slideInVariants.right}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             <img
               src={aboutImage}
               alt="Wind turbines in green field"
               className="w-full h-[400px] object-cover"
             />
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -46,26 +60,38 @@ const About = () => (
     {/* Values */}
     <section className="py-20 bg-card">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-14">
+        <motion.div
+          className="text-center mb-14"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+        >
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
             Nilai-Nilai Kami
           </h2>
           <p className="text-muted-foreground max-w-md mx-auto">
             Prinsip yang memandu setiap langkah dan keputusan kami
           </p>
-        </div>
+        </motion.div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {values.map((v, i) => (
-            <div
+            <motion.div
               key={i}
               className="text-center p-8 rounded-lg border border-border hover:bg-accent/50 transition-colors"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={itemVariants}
+              transition={{ delay: i * 0.1 }}
+              whileHover={{ y: -8, transition: { duration: 0.3 } }}
             >
               <div className="w-14 h-14 rounded-full bg-accent flex items-center justify-center mx-auto mb-5">
                 <v.icon className="h-7 w-7 text-primary" />
               </div>
               <h3 className="font-heading text-lg font-semibold text-foreground mb-2">{v.title}</h3>
               <p className="text-muted-foreground text-sm">{v.description}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -74,9 +100,15 @@ const About = () => (
     {/* Timeline */}
     <section className="py-20">
       <div className="container mx-auto px-4 max-w-2xl">
-        <h2 className="font-heading text-3xl font-bold text-foreground text-center mb-14">
+        <motion.h2
+          className="font-heading text-3xl font-bold text-foreground text-center mb-14"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={itemVariants}
+        >
           Perjalanan Kami
-        </h2>
+        </motion.h2>
         <div className="space-y-8">
           {[
             { year: "2018", event: "EcoVolt didirikan di Jakarta" },
@@ -85,7 +117,15 @@ const About = () => (
             { year: "2024", event: "Meluncurkan layanan energy storage skala besar" },
             { year: "2026", event: "Kapasitas terpasang melampaui 1.2 GW" },
           ].map((item, i) => (
-            <div key={i} className="flex gap-6 items-start">
+            <motion.div
+              key={i}
+              className="flex gap-6 items-start"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={slideInVariants.left}
+              transition={{ delay: i * 0.1 }}
+            >
               <div className="flex-shrink-0 w-20 font-heading font-bold text-primary text-lg">
                 {item.year}
               </div>
@@ -93,11 +133,12 @@ const About = () => (
                 <div className="absolute left-[-7px] top-1 w-3 h-3 rounded-full bg-primary" />
                 <p className="text-foreground">{item.event}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
     </section>
+    </PageTransition>
   </Layout>
 );
 

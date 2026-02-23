@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { MapPin, Phone, Mail, Send } from "lucide-react";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import Layout from "@/components/Layout";
+import { PageTransition, containerVariants, itemVariants, slideInVariants } from "@/components/PageTransition";
 
 const contactInfo = [
   { icon: MapPin, label: "Alamat", value: "Jl. Energi Hijau No. 42, Jakarta Selatan" },
@@ -27,9 +29,15 @@ const Contact = () => {
 
   return (
     <Layout>
+      <PageTransition>
       <section className="py-20 gradient-section">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-14">
+          <motion.div
+            className="text-center mb-14"
+            initial="hidden"
+            animate="visible"
+            variants={containerVariants}
+          >
             <span className="inline-block px-4 py-1.5 rounded-full bg-accent text-accent-foreground text-sm font-semibold mb-6">
               Hubungi Kami
             </span>
@@ -39,11 +47,17 @@ const Contact = () => {
             <p className="text-muted-foreground max-w-md mx-auto">
               Punya pertanyaan atau ingin konsultasi? Kami siap membantu Anda.
             </p>
-          </div>
+          </motion.div>
 
           <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
             {/* Form */}
-            <div className="bg-card rounded-xl p-8 shadow-sm border border-border">
+            <motion.div
+              className="bg-card rounded-xl p-8 shadow-sm border border-border"
+              initial="hidden"
+              animate="visible"
+              variants={slideInVariants.left}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
               <h2 className="font-heading text-xl font-semibold text-foreground mb-6">
                 Kirim Pesan
               </h2>
@@ -88,10 +102,16 @@ const Contact = () => {
                   Kirim Pesan
                 </Button>
               </form>
-            </div>
+            </motion.div>
 
             {/* Contact Info */}
-            <div className="space-y-8">
+            <motion.div
+              className="space-y-8"
+              initial="hidden"
+              animate="visible"
+              variants={slideInVariants.right}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
               <div>
                 <h2 className="font-heading text-xl font-semibold text-foreground mb-6">
                   Informasi Kontak
@@ -120,10 +140,11 @@ const Contact = () => {
                   merencanakan solusi energi terbarukan terbaik.
                 </p>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
+      </PageTransition>
     </Layout>
   );
 };
